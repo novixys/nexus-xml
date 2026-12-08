@@ -1,23 +1,32 @@
-# nexus-xml
-Streaming C++ XML-to-Parquet and SQLite shredder for complex, deeply nested XML. Automatically infers relational schemas mirroring your XML structure and enforced with foreign keys, guarantees atomic file transactions, and compiles XPath queries to SQL.
+# What is `nexus-xml`
 
+Nexus XML is a high performance streaming C++ XML shredder which converts XML data to parquet and SQLite. Main purpose is to convert large and complex XML data for importing into data warehouses. It automatically infers relational schemas mirroring your XML structure, enforces with foreign keys and creates an SQLite database, which can subsequently be exported to Parquet.
 
-Built by [Novixys](https://novixys.com) on battle-tested streaming XML shredding architecture, `nexus-xml` turns complex, deeply nested enterprise XML (SEC filings, ISO 20022, HL7/FHIR, ACORD, UBL, or any other XML) into clean, queryable relational tables in seconds.
+Built by [Novixys](https://novixys.com) on battle-tested streaming XML shredding architecture, `nexus-xml` turns complex, deeply nested XML (SEC filings, ISO 20022, HL7/FHIR, ACORD, UBL, or any other XML) into clean, queryable relational tables in seconds. Neither requires an XSD mapping nor uses one.
+
+See below for the full set of features.
 
 ---
 
-## Why `nexus-xml`?
+## Features of `nexus-xml`
 
 * **Zero XSD or Manual Mapping Required:** Automatically discovers nested hierarchies of any depth, creates normalized parent-child tables with foreign keys, and evolves columns on the fly as optional tags appear.
-  
+
 * **No out-of-memory crashes:** Uses a streaming architecture to process arbitrarily large XML without memory issues. No need for expensive high memory cloud instances.
+  
 * **Automatically figures out relationships:** SQL tables are created mirroring your XML structure with parent-child relationships.
-* **Merge data from multiple XML files:** XML parsing ensures your data is merged according to the XML structure.
+  
+* **Merge data from multiple XML files:** Merges data from multiple XML files according to the XML hierarchy. No manual intervention required.
+  
 * **Atomic File-Level ACID Transactions:** Every XML file is ingested inside an explicit transaction. Valid files commit cleanly across all tables; malformed or truncated files roll back 100% automatically, making retries possible with zero duplicate records.
+  
 * **Resilient to Real-World Schema Drift:** Stores raw text safely during ingestion so real-world data anomalies (such as string values appearing in numeric XSD fields or omitted optional blocks) never crash your pipeline.
-* **Millisecond XPath-to-SQL Queries (`xpathsql`):** Query your multi-gigabyte shredded datasets using intuitive XPath predicates and inspect the exact compiled multi-table SQL `JOIN` before execution.
+  
+* **Millisecond XPath-to-SQL Queries (`xpathsql`):** Includes a companion tool called `xpathsql` which allows you to query your multi-gigabyte shredded datasets using intuitive XPath predicates and inspect the exact compiled multi-table SQL `JOIN` before execution.
+  
 * **Warehouse-Ready Parquet Export (`nexus-parquet`):** Export all discovered relational tables and the XPath lineage metadata catalog to ZSTD-compressed `.parquet` files ready for DuckDB, Snowflake, Databricks, or BigQuery.
-* **100% Air-Gapped & Zero Telemetry:** Pure local file I/O with zero network calls, zero phone-home tracking, and zero external runtime dependencies—safe for HIPAA, PCI-DSS, financial, and air-gapped environments. Shipped as a 100% statically linked Linux x86_64 binary.
+  
+* **100% Air-Gapped & Zero Telemetry:** Pure local file I/O with zero network calls, zero phone-home tracking, and zero external runtime dependencies—safe for HIPAA, PCI-DSS, financial, and air-gapped environments. Shipped as a 100% statically linked Linux x86_64 binary. Drop it into any linux-based server and start processing your XML files in seconds.
 
 ---
 
