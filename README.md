@@ -35,7 +35,7 @@ See below for the full set of features.
 | Binary / Tool | Purpose |
 | :--- | :--- |
 | **`nexus-xml`** | Streaming C++ XML shredder. Converts single or multiple deeply-nested XML files into normalized SQLite tables and a schema catalog useful for XPath queries. |
-| **`xpathsql`** | Fast XPath-to-SQL compiler and CLI query engine for the database created by `nexus-xml`. Prints the generated SQL query and executes it in milliseconds. |
+| [**`xpathsql`**](docs/xpathsql.md) | Fast XPath-to-SQL compiler and CLI query engine for the database created by `nexus-xml`. Prints the generated SQL query and executes it in milliseconds. |
 | **`nexus-parquet`** | Exports all relational tables and schema lineage metadata into ZSTD-compressed Parquet files for cloud data warehouses. |
 
 ---
@@ -64,6 +64,8 @@ Ingest one or more deeply nested XML files into an atomic SQLite database:
 ### 3. Query with XPath (and Inspect the Compiled SQL)
 Run XPath queries across gigabytes of shredded XML in milliseconds using `xpathsql`:
 
+See [here](docs/xpathsql.md) for full documentation about `xpathsql`.
+
 ```bash
 ./xpathsql -l warn absee_2026_10.db '/assetData/assets[assetTypeNumber = "Ford Credit"][vehicleValueAmount < 40000]'
 ```
@@ -91,6 +93,8 @@ SELECT * FROM read_parquet('./parquet_out/*.parquet', union_by_name=true) LIMIT 
 * **Comparison Predicates:** `=`, `!=`, `<`, `<=`, `>`, `>=` (e.g., `[vehicleValueAmount < 40000]`)
 * **Compound Filters:** Chained predicates (`[a = "x"][b > 10]`) and boolean `and` / `or`
 * **Escape Hatch:** For aggregations (`GROUP BY`), window functions, or complex joins, copy the SQL query printed by `xpathsql` and run it directly in SQLite, DuckDB, or your cloud warehouse.
+
+[Here](docs/xpathsql.md) is the full documentation with examples.
 
 ---
 
