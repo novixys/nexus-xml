@@ -46,7 +46,7 @@ See below for the full set of features.
 Grab the precompiled Linux release archive from the [Releases](https://github.com) page:
 
 ```bash
-tar -xzf nexus-xml-linux-x86_64.tar.gz
+tar -xzf nexus-xml-{version}-linux-x86_64.tar.gz
 cd nexus-xml
 chmod +x nexus-xml xpathsql nexus-parquet
 ```
